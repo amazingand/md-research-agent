@@ -1,0 +1,130 @@
+{
+  "files": [
+    {
+      "path": "amber/minimize.in",
+      "sha256": "702d7dd4ff33e9a8c72cef6b62867bb9c4199ef03d8ce52490cc83ba5de4d9e5",
+      "size_bytes": 356
+    },
+    {
+      "path": "amber/replica-1/npt_adapt.in",
+      "sha256": "d814eae735fea68e3fbc66672740aa22440c4dc1dce7537de18ecc5cb378530b",
+      "size_bytes": 560
+    },
+    {
+      "path": "amber/replica-1/nvt_adapt.in",
+      "sha256": "f6b2a33c2041476bd23c3caf9d21e9aa2159ebae2ced7f2909315291c821af1c",
+      "size_bytes": 528
+    },
+    {
+      "path": "amber/replica-1/nvt_production.in",
+      "sha256": "bfee1e734cc591ef6bca5241a04b542ec0675e2ab0334a6d6317f35fa60b36fa",
+      "size_bytes": 511
+    },
+    {
+      "path": "amber/replica-2/npt_adapt.in",
+      "sha256": "f361befa700d932e4581d2b9d3a8989a7d2f7ca162912813cea3b5cc80d99db9",
+      "size_bytes": 560
+    },
+    {
+      "path": "amber/replica-2/nvt_adapt.in",
+      "sha256": "1f548fff31c0523b4809e9e4b56f95c28af7469c6942bac6151b0073d1827ee9",
+      "size_bytes": 528
+    },
+    {
+      "path": "amber/replica-2/nvt_production.in",
+      "sha256": "87369994381337d1245da245e3dd336e1da30cdb11d3af4089b172eb7ba871c0",
+      "size_bytes": 511
+    },
+    {
+      "path": "amber/replica-3/npt_adapt.in",
+      "sha256": "67f912c34326754283365bfd517fb47daa50258dc75874a3427b56a501877834",
+      "size_bytes": 560
+    },
+    {
+      "path": "amber/replica-3/nvt_adapt.in",
+      "sha256": "dc8b8cd2f75765fdfbe4a7c1fc277634358a4d9ba73b2d40bdc86cb15fffc6c0",
+      "size_bytes": 528
+    },
+    {
+      "path": "amber/replica-3/nvt_production.in",
+      "sha256": "766186f4783c5a8d1c4aa443cdf3fa89e1837696aa9adcbe43d713f532344579",
+      "size_bytes": 511
+    },
+    {
+      "path": "candidate_parameters.json",
+      "sha256": "4b6ab36ec42273759556e106efafecc7703a44d1f1afd16fdd5e45216585d8df",
+      "size_bytes": 26911
+    },
+    {
+      "path": "gromacs/minimize.mdp",
+      "sha256": "e5a6b1e8e556a895cd7b542d91c9f613bcd956f4a454b12cff96d60f73307c21",
+      "size_bytes": 410
+    },
+    {
+      "path": "gromacs/replica-1/npt_adapt.mdp",
+      "sha256": "c019c01d74267ab6edacc2e3c41eee144fea3d44a76d3da922e03aaa77d31792",
+      "size_bytes": 823
+    },
+    {
+      "path": "gromacs/replica-1/nvt_adapt.mdp",
+      "sha256": "f51fc09b2545d2e01bbf1a82091d3a25d9bfe3030aa9fee20fb354894876dd7b",
+      "size_bytes": 742
+    },
+    {
+      "path": "gromacs/replica-1/nvt_production.mdp",
+      "sha256": "47db4f28ed07ce09afbf6cd7a229e625c657c7c9e206770a8f6f29cfc26fe295",
+      "size_bytes": 743
+    },
+    {
+      "path": "gromacs/replica-2/npt_adapt.mdp",
+      "sha256": "5d879473ad53db43bc430faaac1bba7aec5b30291d7897aa7defaeab0224ca41",
+      "size_bytes": 823
+    },
+    {
+      "path": "gromacs/replica-2/nvt_adapt.mdp",
+      "sha256": "8b428d8a22902492db572ec21e94567baaa80a142784091d2b6b39ab0b556858",
+      "size_bytes": 742
+    },
+    {
+      "path": "gromacs/replica-2/nvt_production.mdp",
+      "sha256": "e959114b6506575ab02dec45aa577d7ecba8374bb628430647a8d76ab0954945",
+      "size_bytes": 743
+    },
+    {
+      "path": "gromacs/replica-3/npt_adapt.mdp",
+      "sha256": "49acabffab431ae3fb526cb9e2c73c7929c4eecf18d912c8f5927db770bae79f",
+      "size_bytes": 823
+    },
+    {
+      "path": "gromacs/replica-3/nvt_adapt.mdp",
+      "sha256": "4babcb6705b01b15ca58890291fcfd847ddc95348728d35f074f6fafc0b7999f",
+      "size_bytes": 742
+    },
+    {
+      "path": "gromacs/replica-3/nvt_production.mdp",
+      "sha256": "dad580a28ee6b5d2220abe56cc00aa6e2123dd5c95499e5325ea464fa9a0e21a",
+      "size_bytes": 743
+    }
+  ],
+  "protocol_id": "trp-cage-example-draft",
+  "simulation": "NOT_RUN",
+  "sources": [
+    {
+      "path": "docs/DEMO_PROTOCOL_DRAFT.md",
+      "sha256": "64e50e70ed302438ca32db7c06b99155a24fa4f98b191f1507f40c3558126d41"
+    },
+    {
+      "path": "examples/peptide_demo/input/1L2Y.model1.pdb",
+      "sha256": "51820449bf7dfb103da9796c39db4910fa73ed5c276e6fb3cb4e6880cd5761bc"
+    },
+    {
+      "path": "src/md_agent/engines/native.py",
+      "sha256": "6d84fcf0f4c3ba9c1b701803e6980868a3e277d0872539d7d77f5b6271f91d64"
+    },
+    {
+      "path": "scripts/build_demo_protocol.py",
+      "sha256": "978f9c201b8ce9066f637b6804a5cd219cc75e48a3ce53be6decd6cdea8dd706"
+    }
+  ],
+  "status": "PLANNED"
+}

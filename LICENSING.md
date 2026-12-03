@@ -1,0 +1,9 @@
+# Using MD Research Agent in another lab
+
+| Material | Terms and attribution |
+|---|---|
+| Original Python and shell code, tests, web interface, installation guides and the executable portions of the PyMOL script | Copyright MD Research Agent contributors. [Apache License 2.0](LICENSE). You may modify, integrate and redistribute the software under its terms. Retain the applicable notices, include the license and identify modified files when distributing a modified version. [NOTICE](NOTICE) |
+| Coordinates from PDB 1L2Y, including the original ensemble, the model-1 extract and coordinates embedded in the PyMOL script | [CC0 1.0](LICENSES/CC0-1.0.txt). Credit Neidigh JW, Fesinmeyer RM and Andersen NH, *Designing a 20-residue protein* (2002). [Structure DOI](https://doi.org/10.2210/pdb1l2y/pdb) · [Paper](https://doi.org/10.1038/nsb798) · [wwPDB usage policy](https://www.wwpdb.org/about/usage-policies) |
+| Original figures, compiled analysis data, and scientific results text in `examples/1L2Y-results/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) to the extent rights apply. Credit “MD Research Agent contributors, Trp-cage (1L2Y) example”, link to the project and [license](https://creativecommons.org/licenses/by/4.0/), and indicate changes. The PML and its coordinates follow the two rows above. |
+
+The Python wheel contains the project software and its license notices. The coordinate files, figures and results are distributed in the source archive. Third-party software retains its own licenses. Pydantic and NumPy are installed as dependencies. The scientific extras (MDTraj, Matplotlib, ParmEd and MDAnalysis), MCP support, and the optional Open-Source PyMOL environment have their own upstream terms. A distributor who bundles these packages or external simulation engines must include their applicable terms and notices. The repository's license does not grant rights to third-party binaries, papers or trademarks.

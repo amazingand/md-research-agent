@@ -1,0 +1,10 @@
+# 验证记录绑定实际字节；Git 不自动改写行尾。
+* -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Markdown 的两个行尾空格表达硬换行；历史文档保留原字节。
+*.md whitespace=-blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
+# PDB 固定列和原始证据中的行尾空格是数据，不做源代码空白规则处理。
+*.pdb -whitespace
+verification/** -whitespace
+
+# Preserve official license texts byte for byte.
+LICENSES/*.txt -whitespace

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+<title>MD Research Agent · 研究工作台</title>
+<style>
+:root{--ink:#172e35;--muted:#61747b;--line:#dce5e5;--bg:#f3f6f5;--teal:#126858;--pale:#e8f3ee;--amber:#80551b;--red:#a33535}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,textarea,select{font:inherit}button,a,textarea,select{outline-offset:4px}a{color:var(--teal)}button{cursor:pointer}button:disabled{cursor:wait;opacity:.6}[hidden]{display:none!important}
+.header{background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.header-inner{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:17px 28px;gap:24px}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-size:16px;font-weight:750}.mark{display:grid;place-items:center;background:var(--teal);color:white;border-radius:10px;width:34px;height:34px}.nav{display:flex;gap:23px;font-size:14px}.nav a{color:var(--muted);text-decoration:none}.nav a:hover{color:var(--teal)}.local{font-size:12px;color:var(--teal);background:var(--pale);padding:4px 10px;border-radius:99px;white-space:nowrap}
+main{max-width:1180px;padding:32px 28px 64px;margin:auto}.hero{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin:8px 0 28px}.eyebrow{font-size:12px;letter-spacing:1.5px;color:var(--teal);font-weight:750;text-transform:uppercase}.hero h1{font-size:34px;line-height:1.25;letter-spacing:-1px;margin:9px 0 12px}.hero p{margin:0;color:var(--muted);max-width:670px}.hero-actions{display:flex;gap:10px;align-items:center}.button{border:1px solid var(--line);border-radius:8px;padding:9px 15px;background:white;color:var(--ink);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px}.button:hover{border-color:var(--teal)}.button.primary{background:var(--teal);border-color:var(--teal);color:white}.button.small{padding:6px 10px;font-size:13px}.section{margin:30px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:13px}.section-head h2{font-size:21px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.card{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 30px #183e3b08}.status{padding:18px 20px}.status.error{border-color:#edcaca;background:#fff8f8;color:var(--red)}.status ul{margin:6px 0;padding-left:20px}.badge{font-size:12px;font-weight:650;padding:4px 10px;border-radius:99px;background:var(--pale);color:var(--teal);white-space:nowrap}.badge.neutral{background:#edf1f3;color:#536770}.badge.warn{background:#fff5df;color:var(--amber)}
+.case-top{padding:24px 26px;display:flex;justify-content:space-between;gap:20px;background:linear-gradient(115deg,#f7fbf9,#edf5f1);border-radius:13px 13px 0 0;border-bottom:1px solid var(--line)}.case-top h3{margin:5px 0;font-size:23px}.case-top p{margin:0;color:var(--muted)}.case-id{font-size:12px;letter-spacing:1px;color:var(--teal);font-weight:700}.case-meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:14px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 6px}.metric{padding:0 20px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:26px;font-weight:650;letter-spacing:-.6px;margin:2px 0}.metric small{color:var(--muted);font-size:12px}.scope{padding:12px 24px;border-top:1px solid var(--line);background:#fffcf5;font-size:13px;color:#75582b;border-radius:0 0 13px 13px}.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}.step{padding:14px;background:white;border:1px solid var(--line);border-radius:9px}.step-number{color:var(--teal);font-size:11px;font-weight:750;letter-spacing:1px}.step strong{display:block;margin:3px 0;font-size:14px}.step small{font-size:12px;color:var(--muted)}
+.chart-controls{padding:20px 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:650;margin-bottom:6px}select,textarea{border:1px solid #cad7d7;border-radius:7px;background:white;color:var(--ink);width:100%;padding:9px 11px}select{min-height:42px}.chart-description{padding:14px 22px 0;color:var(--muted);font-size:13px;margin:0}.chart-stage{padding:12px 18px 8px;text-align:center;min-height:240px}.chart-stage img{width:100%;max-height:650px;object-fit:contain;display:block}.chart-message{color:var(--muted);padding:60px 15px}.chart-bottom{padding:8px 22px 18px;display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted)}.table-wrap{overflow:auto;border-top:1px solid var(--line)}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th{color:var(--muted);background:#f8faf9;font-size:12px;font-weight:650}td,th{padding:12px 22px;border-bottom:1px solid #edf1f1;white-space:nowrap}tbody tr:last-child td{border-bottom:0}.table-caption{padding:15px 22px 9px;color:var(--muted);font-size:12px;margin:0}
+.documents{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.document{padding:18px;text-decoration:none;color:var(--ink);display:flex;gap:12px;align-items:center;min-height:88px}.document:hover{border-color:var(--teal);background:#fcfefd}.doc-icon{width:36px;height:40px;display:grid;place-items:center;border-radius:7px;background:var(--pale);color:var(--teal);font-size:11px;font-weight:750;flex-shrink:0}.document strong{font-size:14px;display:block}.document small{font-size:12px;color:var(--muted)}.readers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}details{padding:17px 20px}summary{cursor:pointer;font-weight:600;font-size:14px}pre{font:13px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0 0;color:#3c525a;max-height:540px;overflow:auto}.reader-note{font-size:12px;color:var(--muted)}
+.plan-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:30px;padding:26px}.plan-intro h3{font-size:20px;line-height:1.45;margin:0 0 10px}.plan-intro p{font-size:13px;color:var(--muted);margin:0 0 12px}.plan-note{padding:11px 13px;background:#f1f6f3;border-radius:8px;color:#46685a;font-size:12px}.examples{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 12px}.example{font-size:12px;background:#f5f8f7;border:1px solid var(--line);border-radius:20px;color:#426257;padding:4px 10px}.plan-actions{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:14px}.plan-actions small{font-size:12px;color:var(--muted)}textarea{min-height:110px;resize:vertical}.plan-result{margin:0 26px 26px;padding:20px;border:1px solid #c8e2d4;background:#f9fdfb;border-radius:9px}.plan-result h3{margin:0 0 8px;font-size:17px}.plan-result p{margin:5px 0;font-size:13px}.error-text{color:var(--red);margin:10px 0 0;font-size:13px}.footer{border-top:1px solid var(--line);margin-top:38px;padding-top:18px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted)}
+.case-top>.badge{align-self:flex-start}.plan-result p{overflow-wrap:anywhere}
+.import-body{padding:24px}.import-toolbar{display:flex;align-items:end;gap:16px;flex-wrap:wrap}.import-toolbar .field{flex:1;min-width:220px}input[type=file]{display:block;width:100%;font:inherit;padding:9px 0}.inspection-summary{margin:20px 0 8px;overflow-wrap:anywhere}.structure-metadata{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.issue-list{max-height:320px;overflow:auto;padding-left:22px;font-size:13px}.issue-list li{padding:5px 0}.issue-error{color:var(--red)}.issue-warning{color:var(--amber)}.target-controls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}.target-preview{font-size:13px;background:#f6f8f7;padding:12px;border-radius:7px;overflow-wrap:anywhere}.target-addresses{max-height:180px;overflow:auto;font-size:12px}.custom-links{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:13px}.custom-result{margin:20px 0 0}.import-divider{border:0;border-top:1px solid var(--line);margin:22px 0}.custom-limits{color:var(--muted);font-size:12px}.custom-status{font-size:13px;color:var(--muted)}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-actions{justify-self:start}.documents{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:repeat(3,1fr)}.plan-layout{grid-template-columns:1fr;gap:18px}.nav{gap:14px}.readers{grid-template-columns:1fr}}
+@media(max-width:560px){.header-inner{padding:13px 17px}.brand{font-size:14px}.local,.nav{display:none}main{padding:21px 16px 38px}.hero h1{font-size:28px}.hero p{font-size:14px}.hero-actions{flex-wrap:wrap}.case-top{padding:20px;display:block}.case-top>.badge{display:inline-block;margin-top:12px}.metrics{grid-template-columns:1fr 1fr;gap:18px 0;padding:18px 0}.metric:nth-child(2){border:0}.metric strong{font-size:23px}.workflow{grid-template-columns:1fr 1fr}.chart-controls{grid-template-columns:1fr;gap:12px;padding:17px}.documents{grid-template-columns:1fr}.section-head{align-items:start}.section-head h2{font-size:19px}.plan-layout{padding:20px}.plan-result{margin:0 20px 20px}.plan-actions{align-items:start;flex-direction:column}.footer{flex-direction:column;gap:6px}td,th{padding:11px 15px}.scope{padding:12px 20px}.chart-bottom{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:560px){.import-body{padding:20px}.target-controls{grid-template-columns:1fr}.import-toolbar{align-items:stretch}.import-toolbar .field{min-width:0;flex-basis:100%}}
+.membrane-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.membrane-stats dt{font-size:12px;color:var(--muted)}.membrane-stats dd{margin:0;font-size:18px;font-weight:600}.membrane-figure{display:block;width:100%;height:auto;margin:16px 0}.membrane-figure-wrap{margin:20px 0}.membrane-footnote{color:var(--muted);font-size:13px}.membrane-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.hero-actions{flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="header"><div class="header-inner"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17 10 6l9 5-6 8-8-2Z" stroke="currentColor" stroke-width="1.5"/><circle cx="5" cy="17" r="2.5" fill="currentColor"/><circle cx="10" cy="6" r="2.5" fill="currentColor"/><circle cx="19" cy="11" r="2.5" fill="currentColor"/><circle cx="13" cy="19" r="2.5" fill="currentColor"/></svg></span>MD Research Agent</a><nav class="nav" aria-label="工作台导航"><a href="#custom-pdb">我的 PDB</a><a href="#example">1L2Y 案例</a><a href="#project-handoff" id="handoff-link" hidden>项目交接</a></nav><span class="local">● 本地工作台</span></div></header>
+<main id="top">
+<section class="hero"><div><h1>分子动力学研究工作台</h1><p>导入 PDB，检查结构，选择目标残基并生成待审批协议。</p></div><div class="hero-actions"><a class="button primary" href="#custom-pdb">导入我的 PDB</a></div></section>
+<section id="project-handoff" class="section" aria-labelledby="project-heading" hidden>
+<div class="section-head"><div><h2 id="project-heading">项目交接</h2><p>研究问题、进度、已有证据和待决事项保存在项目根目录的 PROJECT.md。</p></div></div>
+<form id="project-form" class="card import-body"><div class="field"><label for="project-notes">交接记录</label><textarea id="project-notes" rows="13" maxlength="65536" required></textarea></div>
+<button class="button primary" type="submit">保存交接记录</button> <span id="project-message" role="status"></span>
+<details id="project-records" hidden><summary>已保存的结构与协议清单</summary><pre id="project-files"></pre></details></form>
+</section>
+<section id="custom-pdb" class="section" aria-labelledby="custom-heading">
+<div class="section-head"><div><h2 id="custom-heading">我的 PDB</h2><p>导入结构 → 检查异常 → 指定目标 → 生成待审批协议</p></div><span class="badge neutral">本机处理</span></div>
+<div class="card import-body">
+<form id="import-form"><div class="import-toolbar"><div class="field"><label for="pdb-file">选择 PDB 文件（最多 5 MiB）</label><input id="pdb-file" type="file" accept=".pdb,.ent" required aria-describedby="import-note"></div><button class="button primary" id="import-submit" type="submit">导入并检查结构</button></div><p class="reader-note" id="import-note">原始文件仅复制到本机项目目录，不发送至云端或工作站；支持 PDB 固定列文本，暂不支持 mmCIF。</p><p class="custom-status" id="import-pending" role="status" hidden>正在读取文件并检查结构…</p><p class="error-text" id="import-error" role="alert" hidden></p></form>
+<div id="structure-result" hidden>
+<h3 class="inspection-summary" id="structure-summary"></h3><p class="structure-metadata" id="structure-source"></p><p class="plan-note" id="structure-state"></p><div class="custom-links" id="structure-documents"></div>
+<details open><summary id="issue-summary">结构检查发现</summary><ul class="issue-list" id="structure-issues"></ul></details><details><summary>检查范围与尚未验证的内容</summary><ul class="custom-limits" id="structure-limitations"></ul></details>
+<hr class="import-divider">
+<form id="custom-plan-form"><h3>指定目标残基与研究需求</h3><p class="reader-note">先选择起始模型与链，再指定首尾残基。以下范围按文件中的残基顺序列出，保留原编号与插入码；不会裁剪或修补结构。</p>
+<div class="target-controls"><div class="field"><label for="target-model">起始模型</label><select id="target-model" required></select></div><div class="field"><label for="target-chain">目标链</label><select id="target-chain" required disabled></select></div><div class="field"><label for="target-start">起始残基</label><select id="target-start" required disabled></select></div><div class="field"><label for="target-end">结束残基</label><select id="target-end" required disabled></select></div></div>
+<div class="target-preview" role="status"><span id="target-summary">请选择模型、链和目标残基。</span><details id="target-detail" hidden><summary>核对完整目标地址</summary><pre class="target-addresses" id="target-addresses"></pre></details></div>
+<div class="plan-actions"><button class="button" id="figure-submit" type="button" disabled>生成 PyMOL 图解</button><span id="figure-status" role="status"></span></div>
+<figure id="custom-figure" hidden><img id="figure-image" alt="当前模型及选中残基的 PyMOL 结构图" style="display:block;max-width:100%;height:auto"><figcaption id="figure-caption"></figcaption><div class="custom-links"><a id="figure-png" download="structure.png">下载 PNG</a><a id="figure-pml" download="render.pml">下载可复跑的 PML</a></div></figure>
+<div class="field" style="margin-top:16px"><label for="custom-question">该结构的研究需求</label><textarea id="custom-question" maxlength="2000" required placeholder="例如：研究该蛋白目标区域的局部稳定性"></textarea></div><p class="reader-note">目标以所选的完整残基地址为准。若文字中另有范围，必须与选择一致。力场、质子化、温压、时长与预算保留为待决项。</p>
+<div class="plan-actions"><small>仅生成待审批协议，不提交模拟</small><button class="button primary" id="custom-submit" type="submit" disabled>生成自定义协议草案</button></div><p class="custom-status" id="custom-pending" role="status" hidden>正在核对目标与生成草案…</p><p class="error-text" id="custom-error" role="alert" hidden></p></form>
+<div class="plan-result custom-result" id="custom-result" role="status" hidden><span class="badge warn">待审批 · 未启动模拟</span><h3 id="custom-result-title"></h3><p id="custom-result-location"></p><p id="custom-result-target"></p><div class="custom-links" id="custom-documents"></div><details open><summary>需审查与决定的事项</summary><ul class="issue-list" id="custom-unresolved"></ul></details><details><summary>阅读自定义协议草案</summary><pre id="custom-protocol"></pre></details></div>
+</div></div></section>
+<section id="example" class="section" aria-labelledby="example-heading"><div class="section-head"><div><h2 id="example-heading">1L2Y · Trp-cage 公开案例</h2><p>查看实验结构图、短生产轨迹的逐帧数据和分析结果。</p></div></div>
+<div class="card import-body"><p id="example-status" role="status">正在核对案例文件…</p><div class="custom-links" id="example-links"></div></div></section>
+<footer class="footer"><span>MD Research Agent · 研究工作台</span><span>本机浏览与规划，不追加模拟</span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const number = (value, digits = 0) => typeof value === 'number' && Number.isFinite(value) ? new Intl.NumberFormat('zh-CN', {maximumFractionDigits: digits}).format(value) : '未提供';
+const setText = (id, value) => { $(id).textContent = value; };
+function localUrl(value) {
+  if (typeof value !== 'string' || !value.startsWith('/')) throw new Error('产物链接无效');
+  const url = new URL(value, location.origin);
+  if (url.origin !== location.origin || !['http:', 'https:'].includes(url.protocol)) throw new Error('产物链接不属于本地工作台');
+  return url.href;
+}
+async function request(url, options) {
+  const response = await fetch(url, {...options, cache: 'no-store'});
+  let data;
+  try { data = await response.json(); } catch (_) { throw new Error('工作台没有返回有效数据，请确认服务仍在运行。'); }
+  if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : typeof data.reason === 'string' && data.reason ? data.reason :
+    Array.isArray(data.issues) && data.issues.length ? data.issues.join('\n') : `读取失败（${response.status}）`);
+  return data;
+}
+let importedStructure = null, importEpoch = 0, customEpoch = 0, customBusy = false;
+let figureEpoch = 0, figureBusy = false;
+let chainChoices = [], chainResidues = [], selectedTargets = [];
+const addressLabel = address => `模型 ${address.model_id} / 链 ${address.chain_id === '' ? '（空链）' : address.chain_id} / ${address.residue_number}${address.insertion_code || ''}`;
+function fillOptions(id, prompt, choices) {
+  const control = $(id); control.replaceChildren();
+  const empty = document.createElement('option'); empty.value = ''; empty.textContent = prompt; control.append(empty);
+  for (const choice of choices) { const option = document.createElement('option'); option.value = choice.value; option.textContent = choice.label; control.append(option); }
+}
+function documentLinks(id, documents) {
+  $(id).replaceChildren();
+  for (const item of documents || []) { const link = document.createElement('a'); link.href = localUrl(item.url); link.textContent = item.label; link.target = '_blank'; link.rel = 'noopener'; $(id).append(link); }
+}
+function invalidateCustomDraft() {
+  customEpoch += 1; $('custom-result').hidden = true; $('custom-error').hidden = true;
+}
+function clearFigure() {
+  figureEpoch += 1; figureBusy = false;
+  $('custom-figure').hidden = true; $('figure-image').removeAttribute('src');
+  $('figure-png').removeAttribute('href'); $('figure-pml').removeAttribute('href');
+  setText('figure-status', '');
+}
+function updateCustomControls() {
+  $('target-model').disabled = customBusy || !importedStructure;
+  $('target-chain').disabled = customBusy || !chainChoices.length;
+  $('target-start').disabled = customBusy || !chainResidues.length;
+  $('target-end').disabled = customBusy || !chainResidues.length;
+  $('custom-question').disabled = customBusy;
+  $('figure-submit').disabled = figureBusy || !importedStructure || !selectedTargets.length;
+  $('custom-submit').disabled = customBusy || !importedStructure || !selectedTargets.length || !$('custom-question').value.trim();
+}
+function clearImportedStructure() {
+  clearFigure();
+  importedStructure = null; chainChoices = []; chainResidues = []; selectedTargets = []; customBusy = false;
+  invalidateCustomDraft(); $('structure-result').hidden = true; $('custom-pending').hidden = true;
+  fillOptions('target-model', '请选择模型', []); fillOptions('target-chain', '请先选择模型', []);
+  fillOptions('target-start', '请先选择链', []); fillOptions('target-end', '请先选择链', []);
+  $('target-detail').hidden = true; setText('target-summary', '请选择模型、链和目标残基。'); updateCustomControls();
+}
+function selectTargetModel() {
+  invalidateCustomDraft(); chainResidues = []; selectedTargets = [];
+  const modelValue = $('target-model').value;
+  chainChoices = modelValue === '' ? [] : [...new Set(importedStructure.inspection.residues.filter(r => r.address.model_id === Number(modelValue)).map(r => r.address.chain_id))];
+  fillOptions('target-chain', '请选择目标链', chainChoices.map((chain, i) => ({value:String(i), label:chain === '' ? '（空链）' : `链 ${chain}`})));
+  selectTargetChain();
+}
+function selectTargetChain() {
+  invalidateCustomDraft(); selectedTargets = [];
+  const chainValue = $('target-chain').value;
+  chainResidues = chainValue === '' ? [] : importedStructure.inspection.residues.filter(r => r.address.model_id === Number($('target-model').value) && r.address.chain_id === chainChoices[Number(chainValue)]);
+  const options = chainResidues.map((residue, i) => ({value:String(i), label:`${residue.address.residue_number}${residue.address.insertion_code || ''} · ${residue.name}${residue.standard_amino_acid ? '' : '（非标准模板）'}`}));
+  fillOptions('target-start', '请选择起始残基', options); fillOptions('target-end', '请选择结束残基', options); selectTargetRange();
+}
+function selectTargetRange() {
+  clearFigure();
+  invalidateCustomDraft(); selectedTargets = [];
+  const start = $('target-start').value, end = $('target-end').value;
+  $('target-detail').hidden = true;
+  if (start === '' || end === '') setText('target-summary', '请选择模型、链和目标残基。');
+  else if (Number(start) > Number(end)) setText('target-summary', '结束残基在文件中的顺序早于起始残基，请调整选择。');
+  else {
+    selectedTargets = chainResidues.slice(Number(start), Number(end) + 1).map(residue => residue.address);
+    setText('target-summary', `已选 ${selectedTargets.length} 个坐标残基：${addressLabel(selectedTargets[0])} 至 ${addressLabel(selectedTargets[selectedTargets.length - 1])}。`);
+    setText('target-addresses', selectedTargets.map(addressLabel).join('\n')); $('target-detail').hidden = false;
+  }
+  updateCustomControls();
+}
+function renderImportedStructure(data) {
+  if (!data.structure_id || !data.inspection || !Array.isArray(data.inspection.residues) || !data.inspection.residues.length) throw new Error('结构检查返回内容不完整。');
+  importedStructure = data; const inspection = data.inspection, issues = inspection.issues || [];
+  const errors = issues.filter(issue => issue.severity === 'error').length;
+  const warnings = issues.filter(issue => issue.severity === 'warning').length;
+  setText('structure-summary', `${data.filename} · ${number(inspection.atom_count)} 个原子 · ${number(inspection.residues.length)} 个模型内残基记录`);
+  setText('structure-source', `原始文件 SHA256：${data.sha256}`);
+  setText('structure-state', `${errors} 项 error，${warnings} 项 warning。结构可解析不等于可模拟；异常和未验证事项将保留在协议中。`);
+  setText('issue-summary', `结构检查发现（${issues.length} 项）`); $('structure-issues').replaceChildren();
+  if (!issues.length) { const item = document.createElement('li'); item.textContent = '在当前检查范围内未发现异常；仍需审查以下未验证内容。'; $('structure-issues').append(item); }
+  for (const issue of issues) {
+    const item = document.createElement('li'); item.className = issue.severity === 'error' ? 'issue-error' : issue.severity === 'warning' ? 'issue-warning' : '';
+    item.textContent = `[${issue.severity}] ${issue.code} — ${issue.message}${issue.residue ? `（${addressLabel(issue.residue)}）` : ''}${issue.source_lines && issue.source_lines.length ? `；原始行 ${issue.source_lines.join(', ')}` : ''}`; $('structure-issues').append(item);
+  }
+  $('structure-limitations').replaceChildren();
+  for (const text of inspection.limitations || []) { const item = document.createElement('li'); item.textContent = text; $('structure-limitations').append(item); }
+  documentLinks('structure-documents', data.documents);
+  fillOptions('target-model', '请选择起始模型', inspection.models.map(model => ({value:String(model), label:`模型 ${model}`})));
+  $('structure-result').hidden = false; updateCustomControls();
+}
+$('pdb-file').addEventListener('change', () => {
+  importEpoch += 1; clearImportedStructure(); $('import-error').hidden = true; $('import-pending').hidden = true; $('import-submit').disabled = false;
+});
+$('import-form').addEventListener('submit', async event => {
+  event.preventDefault(); const file = $('pdb-file').files[0], epoch = ++importEpoch; clearImportedStructure();
+  $('import-error').hidden = true; $('import-submit').disabled = true; $('import-pending').hidden = false;
+  try {
+    if (!file || !file.size) throw new Error('请选择非空 PDB 文件。');
+    if (file.size > 5 * 1024 * 1024) throw new Error('文件超过 5 MiB，请选择符合大小限制的 PDB。');
+    const bytes = new Uint8Array(await file.arrayBuffer()); if (epoch !== importEpoch) return;
+    let binary = ''; for (let offset = 0; offset < bytes.length; offset += 32768) binary += String.fromCharCode(...bytes.subarray(offset, offset + 32768));
+    const data = await request('/api/structures', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({filename:file.name, content_base64:btoa(binary)})});
+    if (epoch !== importEpoch) return; renderImportedStructure(data); refreshProjectRecords();
+  } catch (error) { if (epoch === importEpoch) { clearImportedStructure(); setText('import-error', error.message); $('import-error').hidden = false; } }
+  finally { if (epoch === importEpoch) { $('import-submit').disabled = false; $('import-pending').hidden = true; } }
+});
+$('target-model').addEventListener('change', selectTargetModel); $('target-chain').addEventListener('change', selectTargetChain);
+$('target-start').addEventListener('change', selectTargetRange); $('target-end').addEventListener('change', selectTargetRange);
+$('custom-question').addEventListener('input', () => { invalidateCustomDraft(); updateCustomControls(); });
+$('figure-submit').addEventListener('click', async () => {
+  if (figureBusy || !importedStructure || !selectedTargets.length) return;
+  clearFigure();
+  const epoch = figureEpoch;
+  figureBusy = true; updateCustomControls(); setText('figure-status', '正在本机渲染…');
+  try {
+    const result = await request('/api/structures/figure', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({structure_id:importedStructure.structure_id, targets:selectedTargets})});
+    if (epoch !== figureEpoch) return;
+    const urlFor = name => localUrl(result.documents.find(item => item.label === name)?.url);
+    $('figure-image').src = urlFor('structure.png');
+    $('figure-png').href = urlFor('structure.png'); $('figure-pml').href = urlFor('render.pml');
+    setText('figure-caption', result.caption); $('custom-figure').hidden = false;
+    setText('figure-status', '图解已保存'); refreshProjectRecords();
+  } catch (error) {
+    if (epoch === figureEpoch) setText('figure-status', error.message);
+  } finally {
+    if (epoch === figureEpoch) { figureBusy = false; updateCustomControls(); }
+  }
+});
+$('custom-plan-form').addEventListener('submit', async event => {
+  event.preventDefault(); if (!importedStructure || !selectedTargets.length || customBusy) return;
+  const question = $('custom-question').value.trim(); if (!question) { $('custom-question').focus(); return; }
+  invalidateCustomDraft(); const epoch = customEpoch, structureEpoch = importEpoch;
+  const payload = {structure_id:importedStructure.structure_id, question, targets:selectedTargets};
+  customBusy = true; updateCustomControls(); $('custom-pending').hidden = false;
+  try {
+    const result = await request('/api/structures/plan', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+    if (epoch !== customEpoch || structureEpoch !== importEpoch) return;
+    if (result.status !== 'PLANNED' || !Array.isArray(result.target_residues) || !result.target_residues.length) throw new Error('规划器未返回完整的目标与草案。');
+    setText('custom-result-title', question); setText('custom-result-location', `草案 ${result.study_id} · 已保存到：${result.output_directory}`);
+    setText('custom-result-target', `目标 ${result.target_residues.length} 个残基：${result.target_residues.map(addressLabel).join('；')}`);
+    setText('custom-protocol', result.protocol_text); $('custom-unresolved').replaceChildren();
+    for (const text of result.unresolved_choices || []) { const item = document.createElement('li'); item.textContent = text; $('custom-unresolved').append(item); }
+    documentLinks('custom-documents', result.documents); $('custom-result').hidden = false; refreshProjectRecords();
+    $('custom-result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest'});
+  } catch (error) { if (epoch === customEpoch && structureEpoch === importEpoch) { setText('custom-error', error.message); $('custom-error').hidden = false; } }
+  finally { if (epoch === customEpoch && structureEpoch === importEpoch) { customBusy = false; $('custom-pending').hidden = true; updateCustomControls(); } }
+});
+clearImportedStructure();
+async function loadExample() {
+  try {
+    const info = await request('/api/demo');
+    documentLinks('example-links', info.documents);
+    setText('example-status', '短采样结果及其解释范围见观测报告。');
+  } catch (error) {
+    setText('example-status', error.message);
+  }
+}
+let projectRevision = '';
+function showProjectRecords(paths) {
+  setText('project-files', paths.join('\n'));
+  $('project-records').hidden = paths.length === 0;
+}
+async function refreshProjectRecords() {
+  if (!projectRevision) return;
+  try { showProjectRecords((await request('/api/project')).structure_records); }
+  catch (error) { setText('project-message', error.message); }
+}
+$('project-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const state = await request('/api/project', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({notes:$('project-notes').value, revision:projectRevision})});
+    projectRevision = state.revision;
+    showProjectRecords(state.structure_records);
+    setText('project-message', '已保存到 PROJECT.md。');
+  } catch (error) { setText('project-message', error.message); }
+});
+async function openProject() {
+  try {
+    const state = await request('/api/project');
+    if (!state.portable) return;
+    $('project-notes').value = state.notes;
+    projectRevision = state.revision;
+    showProjectRecords(state.structure_records);
+    $('project-handoff').hidden = false;
+    $('handoff-link').hidden = false;
+  } catch (error) {
+    $('project-handoff').hidden = false;
+    setText('project-message', error.message);
+  }
+}
+loadExample();
+openProject();
+</script>
+</body>
+</html>

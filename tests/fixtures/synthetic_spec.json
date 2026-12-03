@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "study_id": "synthetic-study",
+  "spec_id": "synthetic-protocol",
+  "revision": 1,
+  "objective": "仅测试契约，不用于模拟",
+  "hypothesis": "合成数据无科学结论",
+  "system": {
+    "structure": {
+      "artifact_id": "synthetic-structure", "environment_id": "test",
+      "uri": "synthetic://fixture/structure", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 0, "media_type": "chemical/x-pdb", "role": "structure"
+    },
+    "atom_mapping": {
+      "artifact_id": "synthetic-mapping", "environment_id": "test",
+      "uri": "synthetic://fixture/mapping", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "size_bytes": 0, "media_type": "application/json", "role": "atom_mapping"
+    },
+    "residues": [
+      {"model_id": 1, "chain_id": "A", "residue_number": 15, "insertion_code": ""},
+      {"model_id": 1, "chain_id": "A", "residue_number": 15, "insertion_code": "B"}
+    ],
+    "chemistry_description": "synthetic-only",
+    "context_rationale": "synthetic-full-context",
+    "boundary": "periodic"
+  },
+  "selections": [{
+    "selection_id": "region",
+    "residues": [{"model_id": 1, "chain_id": "A", "residue_number": 15, "insertion_code": "B"}]
+  }],
+  "force_field": {"family": "synthetic", "name": "not-a-force-field", "version": "test", "source": "synthetic://fixture"},
+  "solvent": {"model": "not-a-solvent", "source": "synthetic://fixture", "ion_description": "synthetic"},
+  "protocol": {
+    "method": "classical_md", "ensemble": "NVT",
+    "temperature": {"value": 300.0, "unit": "K"}, "pressure": null,
+    "timestep": {"value": 0.002, "unit": "ps"},
+    "duration": {"value": 1.0, "unit": "ps"},
+    "restraint_description": "仅合成测试，未作科学选择"
+  },
+  "engine_options": {"engine": "amber", "executable": "pmemd.cuda", "cut_angstrom": 8.0},
+  "replicas": [{
+    "replica_id": "replica-1", "seed": 123,
+    "initial_structure": {
+      "artifact_id": "synthetic-structure", "environment_id": "test",
+      "uri": "synthetic://fixture/structure", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 0, "media_type": "chemical/x-pdb", "role": "structure"
+    },
+    "independence_rationale": "仅合成测试，不证明独立采样"
+  }],
+  "analysis": {
+    "observables": ["rmsd", "rmsf", "rg"], "selection_id": "region", "alignment_selection_id": "region",
+    "pbc_treatment": "make_whole", "sampling_interval": {"value": 0.1, "unit": "ps"},
+    "uncertainty_method": "synthetic-placeholder", "decision_criteria": "仅验证数据契约"
+  },
+  "compute": {
+    "backend": "local", "environment_id": "test", "cpus": 1, "gpus": 0,
+    "memory_gb": 1.0, "walltime_seconds": 1, "cost_ceiling": 0.0, "currency": "USD"
+  }
+}

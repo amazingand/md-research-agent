@@ -1,0 +1,25 @@
+MD Research Agent DRAFT input; scientific approval required
+&cntrl
+  cut = 8.0,
+  ntb = 1,
+  ntpr = 100,
+  ntc = 1,
+  ntf = 1,
+  ntr = 0,
+  imin = 1,
+  maxcyc = 5000,
+  ncyc = 5000,
+  ntmin = 2,
+  dx0 = 0.01,
+  drms = 0.1,
+/
+&ewald
+  ew_type = 0,
+  order = 4,
+  dsum_tol = 1e-05,
+  nbflag = 1,
+  skinnb = 2.0,
+  vdwmeth = 1,
+  netfrc = 0,
+  eedmeth = 1,
+/
